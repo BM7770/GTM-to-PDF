@@ -9,6 +9,8 @@ const GTMRemote = (() => {
   let cfg = { ...DEFAULTS }, listeners = [];
   try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || "{}")) } catch (e) { }
 
+  /** True inside the installed app (Capacitor), false on the website. */
+  const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   /** Compares dotted versions: -1, 0 or 1. */
   function cmp(a, b) {
     const x = String(a).split("."), y = String(b).split(".");
@@ -61,8 +63,10 @@ const GTMRemote = (() => {
   }
   return {
     start, refresh, get: () => cfg, onChange: f => listeners.push(f),
-    mustUpdate: () => cmp(C.version, cfg.minVersion) < 0,
-    hasUpdate: () => cmp(C.version, cfg.latestVersion) < 0,
+    // Only the installed Android app can be out of date. The website is always the newest version,
+    // so in a browser it never asks to update or to download a new APK.
+    mustUpdate: () => isApp() && cmp(C.version, cfg.minVersion) < 0,
+    hasUpdate: () => isApp() && cmp(C.version, cfg.latestVersion) < 0,
     version: C.version,
   };
 })();
