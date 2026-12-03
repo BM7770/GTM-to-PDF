@@ -111,6 +111,27 @@ const GTData = (() => {
     return x.texts.get(m);
   }
 
+  /* Inside the installed app the vocabulary is read from the website first, so a
+   * corrected translation published on the site reaches the app without a new APK.
+   * The last online copy is kept for offline use; the copy bundled in the APK is
+   * the final fallback. On the website itself the local file already is the online one. */
+  const ONLINE = "https://bm7770.github.io/GTM-to-PDF/";
+  async function vocabText(file) {
+    if (location.href.startsWith(ONLINE)) return getBuf(file, true);
+    const url = ONLINE + file;
+    try {
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(url, { cache: "no-cache", signal: ctl.signal }); clearTimeout(tm);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const s = await r.text(); JSON.parse(s);
+      try { const c = await caches.open("gtm-vocab"); await c.put(url, new Response(s)) } catch (e) { }
+      return s;
+    } catch (e) {
+      try { const c = await caches.open("gtm-vocab"), hit = await c.match(url); if (hit) return await hit.text() } catch (e2) { }
+      return getBuf(file, true);
+    }
+  }
+
   /** Vocabulary of one work, from its packed file. */
   function vocab(w) {
     const x = W[w];
@@ -118,7 +139,7 @@ const GTData = (() => {
     x.vocab.state = "loading";
     x.vocabPromise = (async () => {
       try {
-        const raw = await E.unpackVocab(await getBuf(x.vocabFile || `vocab/${w[0]}.json`, true));
+        const raw = await E.unpackVocab(await vocabText(x.vocabFile || `vocab/${w[0]}.json`));
         x.lex = E.buildLexFromRows(E.parseBatchFile(raw));
         x.vocab.words = x.lex.entries.length; x.vocab.state = x.lex.entries.length ? "ready" : "error";
       } catch (e) { x.vocab.state = "error"; x.vocabPromise = null; console.warn("vocab", w, e); }
