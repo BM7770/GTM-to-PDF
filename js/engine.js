@@ -227,8 +227,12 @@
   /** Tanach matcher: the display form is the source token(s) with all Hebrew marks. */
   function matchTextTanach(lex, text) {
     if (!lex || !lex.entries || !lex.entries.length) throw new Error("vocabNotLoaded");
-    const rawWords = String(text).split(/\s+/).filter(Boolean);
-    const words = norm(text).split(/\s+/).filter(Boolean), found = new Map(); let cov = 0;
+    // Build the normalized words and, for each one, the original (vocalized) token it came from.
+    // Maqaf-joined tokens (e.g. חֲסַר־לֵב) give several words, so both lists must be built together
+    // or the Hebrew shown next to each translation drifts out of place.
+    const rawWords = [], words = [];
+    for (const tok of String(text).replace(/<[^>]*>/g, " ").split(/[\s־]+/)) for (const w of norm(tok).split(" ").filter(Boolean)) { words.push(w); rawWords.push(tok) }
+    const found = new Map(); let cov = 0;
     const sourceForm = (start, count) => rawWords.slice(start, start + count).map(token => token.replace(/[^֐-׿יִ-ﭏ]/g, "")).filter(Boolean).join(" ");
     for (let i = 0; i < words.length;) {
       let hit = null, n = 0;
