@@ -366,7 +366,7 @@
     const x = D.get(w, curM(w)) || {};
     const opt = (vals, cur, blank) => (blank ? `<option value=""${!cur ? " selected" : ""}>${esc(blank)}</option>` : "") + vals.map(d => `<option value="${d}"${String(d) === String(cur) ? " selected" : ""}>${d}</option>`).join("");
     const stepper = (id, inner, label) => `<div class="stepper"><button type="button" data-step="${id}" data-d="-1" aria-label="-">${icon("chev", "mirror")}</button><select id="${id}" class="${/^u/.test(id) ? "u" : ""}" aria-label="${esc(label)}">${inner}</select><button type="button" data-step="${id}" data-d="1" aria-label="+">${icon("chev", "flip")}</button></div>`;
-    const ab = (id, cur) => `<div class="ab" data-ab="${id}"><span class="ab-l">${esc(t("amud"))}</span><button type="button" data-v="a" class="${cur === "a" ? "on" : ""}">A · א</button><button type="button" data-v="b" class="${cur === "b" ? "on" : ""}">B · ב</button></div>`;
+    const ab = (id, cur) => `<div class="ab" data-ab="${id}"><span class="ab-l">${esc(t("amud"))}</span><div class="seg"><button type="button" data-v="a" class="${cur === "a" ? "on" : ""}">A · א</button><button type="button" data-v="b" class="${cur === "b" ? "on" : ""}">B · ב</button></div></div>`;
     const sw = (k, label) => `<label class="opt-row"><span>${esc(label)}</span><span class="switch"><input type="checkbox" data-o="${k}"${S.opts[k] ? " checked" : ""}><i></i></span></label>`;
     const lvls = [["all", "lvlAllSub", "var(--brand)"], ["2", "lvl2Sub", "var(--lv2)"], ["3", "lvl3Sub", "var(--lv3)"], ["4", "lvl4Sub", "var(--lv4)"]];
     let rangeOn, rangeHtml, maxNote, rangeLbl = t("rangeOn");
