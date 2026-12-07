@@ -366,15 +366,15 @@
     const x = D.get(w, curM(w)) || {};
     const opt = (vals, cur, blank) => (blank ? `<option value=""${!cur ? " selected" : ""}>${esc(blank)}</option>` : "") + vals.map(d => `<option value="${d}"${String(d) === String(cur) ? " selected" : ""}>${d}</option>`).join("");
     const stepper = (id, inner, label) => `<div class="stepper"><button type="button" data-step="${id}" data-d="-1" aria-label="-">${icon("chev", "mirror")}</button><select id="${id}" class="${/^u/.test(id) ? "u" : ""}" aria-label="${esc(label)}">${inner}</select><button type="button" data-step="${id}" data-d="1" aria-label="+">${icon("chev", "flip")}</button></div>`;
-    const ab = (id, cur) => `<div class="ab" data-ab="${id}"><button type="button" data-v="a" class="${cur === "a" ? "on" : ""}">A · א</button><button type="button" data-v="b" class="${cur === "b" ? "on" : ""}">B · ב</button></div>`;
+    const ab = (id, cur) => `<div class="ab" data-ab="${id}"><span class="ab-l">${esc(t("amud"))}</span><button type="button" data-v="a" class="${cur === "a" ? "on" : ""}">A · א</button><button type="button" data-v="b" class="${cur === "b" ? "on" : ""}">B · ב</button></div>`;
     const sw = (k, label) => `<label class="opt-row"><span>${esc(label)}</span><span class="switch"><input type="checkbox" data-o="${k}"${S.opts[k] ? " checked" : ""}><i></i></span></label>`;
     const lvls = [["all", "lvlAllSub", "var(--brand)"], ["2", "lvl2Sub", "var(--lv2)"], ["3", "lvl3Sub", "var(--lv3)"], ["4", "lvl4Sub", "var(--lv4)"]];
     let rangeOn, rangeHtml, maxNote, rangeLbl = t("rangeOn");
     if (w === "gemara") {
       const dafs = D.dafRange(S.m);
       rangeOn = S.rangeOn; maxNote = t("maxAmudim");
-      rangeHtml = `<div><span class="field-l">${esc(t("from").replace(":", ""))}</span>${stepper("daf", opt(dafs, S.daf), t("daf"))}${ab("amud", S.amud)}</div>
-        <div ${rangeOn ? "" : 'style="opacity:.45"'} id="toCol"><span class="field-l">${esc(t("until").replace(":", ""))}</span>${stepper("daf2", opt(dafs, S.daf2), t("daf"))}${ab("amud2", S.amud2)}</div>`;
+      rangeHtml = `<div><span class="field-l">${esc(t("from").replace(":", ""))} <span class="field-x">(${esc(t("daf"))})</span></span>${stepper("daf", opt(dafs, S.daf), t("daf"))}${ab("amud", S.amud)}</div>
+        <div ${rangeOn ? "" : 'style="opacity:.45"'} id="toCol"><span class="field-l">${esc(t("until").replace(":", ""))} <span class="field-x">(${esc(t("daf"))})</span></span>${stepper("daf2", opt(dafs, S.daf2), t("daf"))}${ab("amud2", S.amud2)}</div>`;
     } else {
       const c = S.cv[w], chs = D.chapters(w, c.m), chList = Object.keys(chs).map(Number).sort((a, b) => a - b);
       const units = ch => Array.from({ length: chs[ch] || 0 }, (_, i) => i + 1);

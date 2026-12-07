@@ -238,3 +238,41 @@ body { font-weight: 500; }
 .r-home .hero .display { font-size: clamp(38px, 4.4vw, 64px); }
 .hero p, .ptitle p, .muted, .small, .tile small, .row .rt small { font-weight: 500; }
 @media (max-width: 719px) { .ptitle h1 { font-size: 28px; } .r-home .hero .display { font-size: 32px; } }
+
+/* ---- Text source card (Gemara / Mishnah / Tanach): simpler controls, Daf / Amud labels, taller reading area ---- */
+
+:is(.r-gemara, .r-mishnah, .r-tanach) #scr > .card:first-child { padding: 22px 26px 26px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) #srcSeg { background: transparent; border: 1px solid var(--line); padding: 4px; gap: 6px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) #srcSeg button { min-height: 44px; font-weight: 700; color: var(--ink-2); background: transparent; box-shadow: none; }
+:root :is(.r-gemara, .r-mishnah, .r-tanach) #srcSeg button.on { background: rgba(110, 145, 205, .18); color: #e8eefb; box-shadow: inset 0 0 0 1px rgba(143, 176, 255, .35); }
+:is(.r-gemara, .r-mishnah, .r-tanach) #pickT { margin-top: 4px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range { gap: 18px 36px; margin-top: 22px !important; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range > div { display: grid; grid-template-columns: minmax(150px, 340px) auto; justify-content: start; grid-template-areas: "l l" "s a"; align-items: center; column-gap: 10px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range .field-l { grid-area: l; margin-bottom: 8px; letter-spacing: .8px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range .stepper { grid-area: s; height: 48px; background: transparent; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range .ab { grid-area: a; margin: 0; gap: 6px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range .ab { align-items: center; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range .ab button { flex: 0 0 auto; width: 112px; height: 48px; border-radius: 12px; background: transparent; font-size: 15px; padding: 0; }
+.ab-l { font-size: 12.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--mute); margin-inline: 6px 4px; white-space: nowrap; }
+.field-x { text-transform: none; letter-spacing: 0; font-weight: 600; opacity: .85; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range .ab button.on { background: rgba(110, 145, 205, .18); color: #e8eefb; border-color: rgba(143, 176, 255, .45); }
+:is(.r-gemara, .r-mishnah, .r-tanach) .range + .opt-row { margin-top: 14px !important; padding: 14px 0; }
+:is(.r-gemara, .r-mishnah, .r-tanach) #srcMsg .status { margin-top: 6px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .divider { margin: 18px 0; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .lbl-row { margin-bottom: 12px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .preview-text { min-height: 300px; max-height: 420px; font-size: 21px; line-height: 2; padding: 18px 22px; border-radius: 14px; background: rgba(8, 13, 22, .35); border: 1px solid var(--line-soft); -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+:is(.r-gemara, .r-mishnah, .r-tanach) textarea.txt { min-height: 340px; font-size: 21px; line-height: 1.95; padding: 18px 22px; }
+@media (max-width: 719px) {
+  :is(.r-gemara, .r-mishnah, .r-tanach) #scr > .card:first-child { padding: 16px; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) .range { gap: 14px; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) .range > div { grid-template-columns: minmax(0, 1fr); grid-template-areas: "l" "s" "a"; row-gap: 8px; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) .range .ab { margin-top: 2px; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) .range .ab button { flex: 1; width: auto; height: 40px; }
+  .ab-l { margin-inline: 2px 6px; font-size: 11.5px; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) .preview-text { min-height: 240px; max-height: 360px; font-size: 19px; padding: 14px 16px; }
+}
+:root:not([data-theme="light"]) :is(.r-gemara, .r-mishnah, .r-tanach) #srcSeg > .ind { background: rgba(110, 145, 205, .18); box-shadow: inset 0 0 0 1px rgba(143, 176, 255, .35); }
+@media (min-width: 720px) and (max-width: 1250px) {
+  :is(.r-gemara, .r-mishnah, .r-tanach) .range > div { grid-template-columns: minmax(0, 1fr) auto; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) .range .ab button { width: 64px; }
+}
