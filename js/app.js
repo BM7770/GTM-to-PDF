@@ -345,9 +345,12 @@
       if (!h.querySelector("textarea")) {
         h.innerHTML = `<textarea class="txt" id="txt" dir="rtl" lang="he" placeholder="${esc(t("ph"))}"></textarea>`;
         const ta = $("txt"); ta.value = S.text;
-        ta.oninput = () => { S.text = ta.value; S.textWork = S.work; $("txtCount").textContent = `${nf(E.norm(S.text).split(/\s+/).filter(Boolean).length)} ${t("words")}`; $("txtCount").hidden = !S.text; recountSoon() };
+        // The box grows with the text (up to a limit set in CSS, then it scrolls), so there is no empty half.
+        const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px" };
+        requestAnimationFrame(fit);
+        ta.oninput = () => { fit(); S.text = ta.value; S.textWork = S.work; $("txtCount").textContent = `${nf(E.norm(S.text).split(/\s+/).filter(Boolean).length)} ${t("words")}`; $("txtCount").hidden = !S.text; recountSoon() };
       }
-    } else h.innerHTML = S.text ? `<div class="preview-text" lang="he">${esc(S.text.slice(0, 600))}</div>` : `<div class="muted small">${esc(t("ph"))}</div>`;
+    } else h.innerHTML = S.text ? `<div class="preview-text" lang="he">${esc(S.text)}</div>` : `<div class="muted small">${esc(t("ph"))}</div>`;
   }
   let rcT = null;
   const recountSoon = () => { clearTimeout(rcT); rcT = setTimeout(recount, 300) };

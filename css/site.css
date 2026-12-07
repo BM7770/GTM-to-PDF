@@ -259,10 +259,10 @@ body { font-weight: 500; }
 :is(.r-gemara, .r-mishnah, .r-tanach) .divider { margin: 18px 0; }
 :is(.r-gemara, .r-mishnah, .r-tanach) .lbl-row { margin-bottom: 12px; }
 /* Page text: taller, and it scrolls so the whole text can be read */
-:is(.r-gemara, .r-mishnah, .r-tanach) .preview-text { min-height: 300px; max-height: 440px; overflow-y: auto; font-size: 21px; line-height: 2; padding: 18px 22px; border-radius: 14px; background: rgba(8, 13, 22, .35); border: 1px solid var(--line-soft); -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; scrollbar-color: var(--line) transparent; overscroll-behavior: contain; }
+:is(.r-gemara, .r-mishnah, .r-tanach) .preview-text { max-height: 70vh; overflow-y: auto; font-size: 21px; line-height: 2; padding: 18px 22px; border-radius: 14px; background: rgba(8, 13, 22, .35); border: 1px solid var(--line-soft); -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; scrollbar-color: var(--line) transparent; overscroll-behavior: contain; }
 :is(.r-gemara, .r-mishnah, .r-tanach) .preview-text::-webkit-scrollbar { width: 8px; }
 :is(.r-gemara, .r-mishnah, .r-tanach) .preview-text::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
-:is(.r-gemara, .r-mishnah, .r-tanach) textarea.txt { min-height: 340px; font-size: 21px; line-height: 1.95; padding: 18px 22px; }
+:is(.r-gemara, .r-mishnah, .r-tanach) textarea.txt { min-height: 160px; max-height: 70vh; overflow-y: auto; resize: vertical; font-size: 21px; line-height: 1.95; padding: 18px 22px; }
 @media (min-width: 720px) and (max-width: 1250px) {
   :is(.r-gemara, .r-mishnah, .r-tanach) .range > div { grid-template-columns: minmax(0, 1fr) auto; }
   .ab > .seg > button { width: 58px; }
@@ -275,5 +275,6 @@ body { font-weight: 500; }
   .ab > .seg { flex: 1; }
   .ab > .seg > button { flex: 1; width: auto; }
   .ab-l { margin-inline: 2px 4px; font-size: 11.5px; }
-  :is(.r-gemara, .r-mishnah, .r-tanach) .preview-text { min-height: 240px; max-height: 380px; font-size: 19px; padding: 14px 16px; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) .preview-text { max-height: 65vh; font-size: 19px; padding: 14px 16px; }
+  :is(.r-gemara, .r-mishnah, .r-tanach) textarea.txt { max-height: 65vh; font-size: 19px; padding: 14px 16px; }
 }
