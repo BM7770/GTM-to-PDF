@@ -140,8 +140,8 @@
       let skip = 0; if (!hit) { const r = lookup2(lex, words[i]); if (r) { hit = r[0]; skip = r[1]; n = 1 } }
       if (hit) {
         cov += n; let item = found.get(hit.ar);
-        if (!item) { item = { ...hit, count: 0, _e: new Map(), _a: new Map() }; found.set(hit.ar, item) }
-        item.count++;
+        if (!item) { item = { ...hit, count: 0, pos: [], _e: new Map(), _a: new Map() }; found.set(hit.ar, item) }
+        item.count++; item.pos.push(i);
         if (vt) { const f = n > 1 ? vt.slice(i, i + n).join(" ") : stemV(vt[i], skip); const mp = norm(f) === norm(hit.ar) ? item._e : item._a; mp.set(f, (mp.get(f) || 0) + 1) }
         i += n;
       } else i++;
@@ -153,9 +153,16 @@
   }
 
   /** Cumulative level filter + sort, as on the website (pick()). */
-  function pick(words, lvl, sort) {
+  function pick(words, lvl, sort, repeat) {
     let w = words.slice();
     if (String(lvl) !== "all") w = w.filter(x => Number(x.level) >= Number(lvl));
+    if (repeat) {
+      // "Repeat words": one row for every time the word appears, in the order of the text,
+      // so the list can be followed together with the page (no "×N" counter).
+      const out = [];
+      w.forEach((x, k) => (x.pos && x.pos.length ? x.pos : [k]).forEach((p, j) => out.push({ ...x, rep: true, _p: p, disp: x.dispAt && x.dispAt[j] ? x.dispAt[j] : x.disp })));
+      return out.sort((a, b) => a._p - b._p);
+    }
     if (sort == "dif") w.sort((a, b) => b.level - a.level);
     return w;
   }
@@ -220,7 +227,7 @@
       let hit = null, n = 0;
       for (let k = Math.min(lex.maxN, words.length - i); k >= 2; k--) { const key = words.slice(i, i + k).join(" "); if (lex.phr.has(key)) { hit = lex.phr.get(key); n = k; break } }
       if (!hit) { hit = lookupPlain(lex, words[i]); n = hit ? 1 : 0 }
-      if (hit) { cov += n; let item = found.get(hit.ar); if (!item) { item = { ...hit, count: 0, disp: originalWords.slice(i, i + n).join(" ") }; delete item.aliases; found.set(hit.ar, item) } item.count++; i += n } else i++;
+      if (hit) { cov += n; let item = found.get(hit.ar); if (!item) { item = { ...hit, count: 0, pos: [], dispAt: [], disp: originalWords.slice(i, i + n).join(" ") }; delete item.aliases; found.set(hit.ar, item) } item.count++; item.pos.push(i); item.dispAt.push(originalWords.slice(i, i + n).join(" ")); i += n } else i++;
     }
     return { words: [...found.values()], cov: words.length ? cov / words.length : 0, total: words.length };
   }
@@ -238,7 +245,7 @@
       let hit = null, n = 0;
       for (let k = Math.min(lex.maxN, words.length - i); k >= 2; k--) { const key = words.slice(i, i + k).join(" "); if (lex.phr.has(key)) { hit = lex.phr.get(key); n = k; break } }
       if (!hit) { hit = lookupPlain(lex, words[i]); n = hit ? 1 : 0 }
-      if (hit) { cov += n; let item = found.get(hit.ar); if (!item) { item = { ...hit, count: 0, disp: sourceForm(i, n) }; delete item.aliases; found.set(hit.ar, item) } item.count++; i += n } else i++;
+      if (hit) { cov += n; let item = found.get(hit.ar); if (!item) { item = { ...hit, count: 0, pos: [], dispAt: [], disp: sourceForm(i, n) }; delete item.aliases; found.set(hit.ar, item) } item.count++; item.pos.push(i); item.dispAt.push(sourceForm(i, n)); i += n } else i++;
     }
     return { words: [...found.values()], cov: words.length ? cov / words.length : 0, total: words.length };
   }

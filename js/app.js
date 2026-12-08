@@ -19,7 +19,7 @@
   const S = {
     lang: (v => LC.includes(v) ? v : "pt")(store.get("gt_target_lang", "pt")),
     lvl: "all", sort: store.get("gt_sort", "app"),
-    opts: Object.assign({ ctx: false, tl: false, nek: false, two: true, alt: false }, store.json("gt_opts", {})),
+    opts: Object.assign({ ctx: false, tl: false, nek: false, two: true, alt: false, rep: false }, store.json("gt_opts", {})),
     work: "gemara", src: "lib", text: "", ref: "", sel: "", fname: "", textWork: "", srcMsg: null, editing: false, loadingText: false,
     // Gemara selection
     m: store.get("gt_last_m", ""), daf: 2, amud: "a", rangeOn: false, daf2: 3, amud2: "a", first: "", second: "",
@@ -421,7 +421,7 @@
 
       <section class="card">
         <div class="card-hd"><span class="num">4</span><h2 class="h2">${esc(t("pdfOpts"))}</h2></div>
-        ${sw("two", t("ex3"))}${sw("ctx", t("ex1"))}${sw("tl", t("ex2"))}${sw("nek", t("ex7"))}${sw("alt", t("ex5"))}
+        ${sw("two", t("ex3"))}${sw("ctx", t("ex1"))}${sw("tl", t("ex2"))}${sw("nek", t("ex7"))}${sw("alt", t("ex5"))}${sw("rep", t("exRep"))}
         <div class="opt-row" style="cursor:default"><span>${esc(t("sort").replace(":", ""))}</span></div>
         <div class="seg" id="sortSeg"><button type="button" data-v="app" class="${S.sort === "app" ? "on" : ""}">${esc(t("so1"))}</button><button type="button" data-v="dif" class="${S.sort === "dif" ? "on" : ""}">${esc(t("so2"))}</button></div>
       </section>`;
@@ -513,7 +513,7 @@
       await pace(s); setStep(1, "done", `${nf(r.words.length)} ${t("found")}`);
 
       s = t0(); setStep(2, "active");
-      const words = E.pick(r.words, S.lvl, S.sort);
+      const words = E.pick(r.words, S.lvl, S.sort, S.opts.rep);
       await pace(s); setStep(2, "done", `${nf(words.length)} · ${lvlLabel(S.lvl)}`);
 
       s = t0(); setStep(3, "active");
@@ -594,20 +594,20 @@
     $("rq").oninput = e => { q = e.target.value.trim(); drawList() };
     $("rLv").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; S.lvl = b.dataset.v; body() };
     function drawList() {
-      const words = E.pick(r.words, S.lvl, S.sort);
+      const words = E.pick(r.words, S.lvl, S.sort, S.opts.rep);
       const ql = q.toLowerCase(), qn = E.norm(q);
       const shown = !q ? words : words.filter(x => (qn && E.norm(x.ar).includes(qn)) || Object.values(x.tr || {}).some(s => String(s).toLowerCase().includes(ql)) || (x.tl || "").toLowerCase().includes(ql));
       $("rList").innerHTML = shown.map(x => {
         const { main, alts } = P.meanings(x, S.lang);
         const d = S.opts.nek && dispOf(x);
         return `<div class="word" style="--c:${LV[x.level] || LV.all}"><div class="w-tr" ${S.lang === "he" ? 'dir="rtl" lang="he"' : `lang="${S.lang}"`}><b>${esc(main) || "—"}</b>${x.tl ? `<i dir="ltr">${esc(x.tl)}</i>` : ""}${alts.length ? `<em>${esc(alts.join("; "))}</em>` : ""}</div>
-          <div class="w-ar"><span class="hw" lang="he" dir="rtl">${esc(d || x.ar)}</span><span class="meta"><span class="badge" dir="ltr">×${x.count || 1}</span><span class="lvdot" title="${esc(t("level"))} ${x.level}"></span></span></div></div>`;
+          <div class="w-ar"><span class="hw" lang="he" dir="rtl">${esc(d || x.ar)}</span><span class="meta">${x.rep ? "" : `<span class="badge" dir="ltr">×${x.count || 1}</span>`}<span class="lvdot" title="${esc(t("level"))} ${x.level}"></span></span></div></div>`;
       }).join("") || `<div class="empty">${icon("search")}<b>${esc(t("noResults"))}</b></div>`;
     }
     function body() {
       header({ back: w, title: r.ref || t("results"), sub: `${t(WNAME[w])} · ${langName(S.lang)}`, right: `<button class="pill" id="rLang" type="button">${icon("globe")}<span>${S.lang.toUpperCase()}</span></button>` });
       $("rLang").onclick = () => openTargetLang(body);
-      const words = E.pick(r.words, S.lvl, S.sort);
+      const words = E.pick(r.words, S.lvl, S.sort, S.opts.rep);
       const pages = P.render(words, sheetOpts(), $("meas")).pages;
       $("rStats").innerHTML = `<div class="stat"><b>${nf(words.length)}</b><small>${esc(t("words"))}</small></div><div class="stat"><b>${r.cov != null ? Math.round(r.cov * 100) + "%" : "—"}</b><small>${esc(t("coverage"))}</small></div><div class="stat"><b>${nf(pages)}</b><small>A4 ${esc(t("pages"))}</small></div>`;
       $("rLv").innerHTML = ["all", "2", "3", "4"].map(v => `<button class="chip${S.lvl === v ? " on" : ""}" data-v="${v}" type="button"><span class="dot" style="background:${LV[v]}"></span>${esc(lvlLabel(v))} · ${nf(E.pick(r.words, v).length)}</button>`).join("");
@@ -622,7 +622,7 @@
   }
 
   /* -------------------------------------------------------------------- pdf */
-  function currentSheet() { return P.render(E.pick(S.result.words, S.lvl, S.sort), sheetOpts(), $("meas")) }
+  function currentSheet() { return P.render(E.pick(S.result.words, S.lvl, S.sort, S.opts.rep), sheetOpts(), $("meas")) }
   const pdfName = () => S.result.fname || "GTM to PDF";
   /* PDF cache: the PDF for the current settings is made once (in the background on the PDF page)
      and reused, so Download/Share are instant. Jobs run one at a time because they share #exportHost. */
@@ -675,7 +675,7 @@
   function vPdf(el) {
     const r = S.result;
     header({ back: "results", title: "PDF", sub: r.ref || "", right: "" });
-    const tog = [["two", t("ex3")], ["ctx", t("ex1")], ["tl", t("ex2")], ["nek", t("ex7")], ["alt", t("ex5")]];
+    const tog = [["two", t("ex3")], ["ctx", t("ex1")], ["tl", t("ex2")], ["nek", t("ex7")], ["alt", t("ex5")], ["rep", t("exRep")]];
     el.innerHTML = `<div class="chips" id="pOpts">${tog.map(([k, n]) => `<button class="chip${S.opts[k] ? " on" : ""}" data-o="${k}" type="button">${S.opts[k] ? icon("check") : ""}${esc(n)}</button>`).join("")}</div>
       <div class="pv-info" style="margin-top:14px"><span id="pInfo"></span><button class="chip" id="pLang" type="button">${icon("globe")}${esc(langName(S.lang))}</button></div>
       <div class="pv-wrap"><div class="pv-stage" id="stage"><div class="pv-sheets" id="sheets"></div></div></div>
@@ -685,7 +685,7 @@
       await P.ensureFonts();
       const sh = currentSheet();
       $("sheets").innerHTML = sh.html;
-      $("pInfo").textContent = `${nf(E.pick(r.words, S.lvl).length)} ${t("words")} · ${nf(sh.pages)} A4`;
+      $("pInfo").textContent = `${nf(E.pick(r.words, S.lvl, S.sort, S.opts.rep).length)} ${t("words")} · ${nf(sh.pages)} A4`;
       fit();
       // Start making the PDF quietly in the background so Download is instant.
       clearTimeout(vPdf.pre); vPdf.pre = setTimeout(() => { if (route.last === "pdf" && S.result.words.length) buildPdf().catch(() => { }) }, 700);

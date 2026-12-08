@@ -31,7 +31,7 @@ const GTSheet = (() => {
     let sub = "";
     if (o.tl && x.tl) sub += `<i>${esc(x.tl)}</i>`;
     if (o.alt && alts.length) sub += `<em>${esc(alts.join("; "))}</em>`;
-    return `<td class="tr" lang="${o.lang}" ${o.lang === "he" ? 'dir="rtl" style="text-align:right"' : ""}>${esc(main)}${x.unsure ? " ?" : ""}${sub}</td><td class="ar" lang="he"><span class="ar-inner"><span class="count" dir="ltr">X${x.count || 1}</span>${(o.work || "gemara") === "gemara" ? `<span class="ar-word${o.nek ? " nek" : ""}" dir="rtl">${esc(o.nek && x.voc ? x.voc : x.ar)}</span>` : `<span class="ar-word" dir="rtl">${esc(o.nek && x.disp ? x.disp : x.ar)}</span>`}</span></td>`;
+    return `<td class="tr" lang="${o.lang}" ${o.lang === "he" ? 'dir="rtl" style="text-align:right"' : ""}>${esc(main)}${x.unsure ? " ?" : ""}${sub}</td><td class="ar" lang="he"><span class="ar-inner">${x.rep ? "" : `<span class="count" dir="ltr">X${x.count || 1}</span>`}${(o.work || "gemara") === "gemara" ? `<span class="ar-word${o.nek ? " nek" : ""}" dir="rtl">${esc(o.nek && x.voc ? x.voc : x.ar)}</span>` : `<span class="ar-word" dir="rtl">${esc(o.nek && x.disp ? x.disp : x.ar)}</span>`}</span></td>`;
   }
   function head(o) { const LB = LABS[o.work || "gemara"]; const l = LB[o.lang] || LB.pt; return `<tr><th>${l[0]}</th><th style="text-align:center">${l[1]}</th></tr>` }
   function shell(inner, n, p, o) {

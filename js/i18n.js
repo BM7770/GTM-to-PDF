@@ -115,6 +115,7 @@ const APP_K = {
   range: ["Intervalo de páginas", "Page range", "Rango de páginas", "טווח דפים", "Plage de pages", "Intervallo di pagine", "Диапазон страниц"],
   rangeOn: ["Várias páginas", "Several pages", "Varias páginas", "כמה דפים", "Plusieurs pages", "Più pagine", "Несколько страниц"],
   daf: ["Daf", "Daf", "Daf", "דף", "Daf", "Daf", "Даф"],
+  exRep: ["Repetir a palavra cada vez que aparece no texto", "Repeat the word every time it appears in the text", "Repetir la palabra cada vez que aparece en el texto", "לחזור על המילה בכל פעם שהיא מופיעה בטקסט", "Répéter le mot chaque fois qu’il apparaît dans le texte", "Ripetere la parola ogni volta che compare nel testo", "Повторять слово каждый раз, когда оно встречается в тексте"],
   amud: ["Amud", "Amud", "Amud", "עמוד", "Amoud", "Amud", "Амуд"],
   maxAmudim: ["Até 10 amudim por vez.", "Up to 10 amudim at a time.", "Hasta 10 amudim a la vez.", "עד 10 עמודים בכל פעם.", "Jusqu’à 10 amoudim à la fois.", "Fino a 10 amudim alla volta.", "До 10 амудим за раз."],
   reviewText: ["Texto da folha", "Page text", "Texto de la hoja", "טקסט הדף", "Texte de la page", "Testo della pagina", "Текст страницы"],
